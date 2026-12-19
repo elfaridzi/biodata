@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Profil Pribadi | Nama Anda</title>
+	<style>
+		/* === Pengaturan Warna (Mudah Diubah) === */
+		:root {
+			--bg-color: #f4f7fb;
+			--card-bg: #ffffff;
+			--text-main: #0f172a;
+			--text-muted: #475569;
+			--accent: #0284c7;      /* Biru / Cyan */
+			--accent-dark: #0369a1;
+			--border: #e2e8f0;
+		}
+
+		body.dark-mode {
+			--bg-color: #0b1120;
+			--card-bg: #1e293b;
+			--text-main: #f8fafc;
+			--text-muted: #94a3b8;
+			--accent: #38bdf8;
+			--accent-dark: #0284c7;
+			--border: #334155;
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+		}
+
+		body {
+			background-color: var(--bg-color);
+			color: var(--text-main);
+			line-height: 1.6;
+			transition: background-color 0.3s, color 0.3s;
+			padding: 2rem 1rem;
+		}
+
+		.container {
+			max-width: 820px;
+			margin: 0 auto;
+		}
+
+		/* === Header / Hero === */
+		.profile-card {
+			background-color: var(--card-bg);
+			border: 1px solid var(--border);
+			border-radius: 16px;
+			padding: 2.5rem 2rem;
+			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+			position: relative;
+			text-align: center;
+			margin-bottom: 1.5rem;
+		}
+
+		.theme-toggle {
+			position: absolute;
+			top: 1.25rem;
+			right: 1.25rem;
+			background: transparent;
+			border: 1px solid var(--border);
+			color: var(--text-main);
+			padding: 0.45rem 0.85rem;
+			border-radius: 8px;
+			cursor: pointer;
+			font-size: 0.85rem;
+			transition: all 0.2s;
+		}
+
+		.theme-toggle:hover {
+			border-color: var(--accent);
+			color: var(--accent);
+		}
+
+		.avatar {
+			width: 120px;
+			height: 120px;
+			border-radius: 50%;
+			object-fit: cover;
+			border: 4px solid var(--accent);
+			margin-bottom: 1rem;
+		}
+
+		.name {
+			font-size: 1.85rem;
+			font-weight: 700;
+			letter-spacing: -0.5px;
+		}
+
+		.role {
+			color: var(--accent);
+			font-weight: 600;
+			font-size: 1rem;
+			margin-top: 0.25rem;
+		}
+
+		.location {
+			color: var(--text-muted);
+			font-size: 0.9rem;
+			margin-top: 0.25rem;
+		}
+
+		.bio {
+			max-width: 600px;
+			margin: 1rem auto 1.5rem;
+			color: var(--text-muted);
+			font-size: 0.95rem;
+		}
+
+		/* === Tombol Aksi === */
+		.btn-group {
+			display: flex;
+			gap: 0.75rem;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		.btn {
+			text-decoration: none;
+			padding: 0.65rem 1.4rem;
+			border-radius: 8px;
+			font-weight: 600;
+			font-size: 0.9rem;
+			transition: all 0.2s;
+			cursor: pointer;
+			border: none;
+		}
+
+		.btn-primary {
+			background-color: var(--accent);
+			color: #ffffff;
+		}
+
+		.btn-primary:hover {
+			background-color: var(--accent-dark);
+		}
+
+		.btn-outline {
+			background-color: transparent;
+			border: 1px solid var(--border);
+			color: var(--text-main);
+		}
+
+		.btn-outline:hover {
+			border-color: var(--accent);
+			color: var(--accent);
+		}
+
+		/* === Grid Biodata & Keahlian === */
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 1.5rem;
+			margin-bottom: 1.5rem;
+		}
+
+		.section-card {
+			background-color: var(--card-bg);
+			border: 1px solid var(--border);
+			border-radius: 16px;
+			padding: 1.75rem;
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+		}
+
+		.section-title {
+			font-size: 1.15rem;
+			font-weight: 700;
+			margin-bottom: 1rem;
+			padding-bottom: 0.5rem;
+			border-bottom: 2px solid var(--border);
+			color: var(--text-main);
+		}
+
+		.info-list {
+			list-style: none;
+		}
+
+		.info-list li {
+			display: flex;
+			justify-content: space-between;
+			padding: 0.55rem 0;
+			border-bottom: 1px dashed var(--border);
+			font-size: 0.92rem;
+		}
+
+		.info-list li:last-child {
+			border-bottom: none;
+		}
+
+		.info-label {
+			color: var(--text-muted);
+			font-weight: 500;
+		}
+
+		.info-value {
+			font-weight: 600;
+			text-align: right;
+		}
+
+		/* === Tag Keahlian === */
+		.skills {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+		}
+
+		.skill-tag {
+			background-color: var(--bg-color);
+			border: 1px solid var(--border);
+			padding: 0.4rem 0.85rem;
+			border-radius: 20px;
+			font-size: 0.85rem;
+			font-weight: 500;
+		}
+
+		/* === Pengalaman / Perjalanan === */
+		.timeline-item {
+			padding-left: 1rem;
+			border-left: 3px solid var(--accent);
+			margin-bottom: 1.25rem;
+		}
+
+		.timeline-item:last-child {
+			margin-bottom: 0;
+		}
+
+		.timeline-role {
+			font-weight: 700;
+			font-size: 1rem;
+		}
+
+		.timeline-meta {
+			font-size: 0.85rem;
+			color: var(--accent);
+			font-weight: 600;
+			margin-bottom: 0.25rem;
+		}
+
+		.timeline-desc {
+			font-size: 0.9rem;
+			color: var(--text-muted);
+		}
+
+		/* === Footer === */
+		footer {
+			text-align: center;
+			color: var(--text-muted);
+			font-size: 0.85rem;
+			margin-top: 2rem;
+		}
+	</style>
+</head>
+<body>
+
+	<div class="container">
+		<!-- Kartu Utama Profil -->
+		<header class="profile-card">
+			<button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙 Mode Gelap</button>
+
+			<!-- Ganti URL gambar di bawah dengan foto profil Anda -->
+			<img
+				src="https://via.placeholder.com/150/0b1120/38bdf8?text=FOTO"
+				alt="Foto Profil"
+				class="avatar"
+			/>
+
+			<h1 class="name">Muhammad Abbad Elfaridzi</h1>
+			<p class="role">Siswa SMK MUDA</p>
+			<p class="location">Pekanbaru, Riau, Indonesia</p>
+
+			<p class="bio">
+				Ringkasan singkat tentang diri Anda. Ceritakan fokus utama, visi, atau pengalaman yang ingin ditampilkan kepada pengunjung halaman profil ini.
+			</p>
+
+			<div class="btn-group">
+				<a href="mailto:email@domainanda.com" class="btn btn-primary">Hubungi via Email</a>
+				<a href="https://linkedin.com" target="_blank" class="btn btn-outline">LinkedIn</a>
+				<a href="https://github.com" target="_blank" class="btn btn-outline">GitHub</a>
+				<button class="btn btn-outline" onclick="copyEmail()">Salin Email</button>
+			</div>
+		</header>
+
+		<!-- Biodata & Keahlian -->
+		<div class="grid">
+			<section class="section-card">
+				<h2 class="section-title">Biodata Singkat</h2>
+				<ul class="info-list">
+					<li>
+						<span class="info-label">Nama</span>
+						<span class="info-value">Nama Lengkap Anda</span>
+					</li>
+					<li>
+						<span class="info-label">Domisili</span>
+						<span class="info-value">Pekanbaru, Riau</span>
+					</li>
+					<li>
+						<span class="info-label">Profesi</span>
+						<span class="info-value">Pengusaha / CEO</span>
+					</li>
+					<li>
+						<span class="info-label">Email</span>
+						<span class="info-value" id="emailText">email@domainanda.com</span>
+					</li>
+					<li>
+						<span class="info-label">Website</span>
+						<span class="info-value">domainanda.com</span>
+					</li>
+				</ul>
+			</section>
+
+			<section class="section-card">
+				<h2 class="section-title">Keahlian & Fokus</h2>
+				<div class="skills">
+					<span class="skill-tag">Manajemen Bisnis</span>
+					<span class="skill-tag">Telekomunikasi & ISP</span>
+					<span class="skill-tag">Jaringan & Routing</span>
+					<span class="skill-tag">Tata Kelola Perusahaan</span>
+					<span class="skill-tag">Pengembangan SDM</span>
+					<span class="skill-tag">Desain & Branding</span>
+				</div>
+			</section>
+		</div>
+
+		<!-- Pengalaman -->
+		<section class="section-card">
+			<h2 class="section-title">Pengalaman & Organisasi</h2>
+
+			<div class="timeline-item">
+				<div class="timeline-role">Jabatan Saat Ini — Nama Perusahaan</div>
+				<div class="timeline-meta">2020 – Sekarang</div>
+				<p class="timeline-desc">
+					Deskripsi singkat mengenai tanggung jawab, pencapaian, atau layanan utama yang Anda pimpin.
+				</p>
+			</div>
+
+			<div class="timeline-item">
+				<div class="timeline-role">Peran Organisasi / Komunitas</div>
+				<div class="timeline-meta">2022 – Sekarang</div>
+				<p class="timeline-desc">
+					Aktivitas kolaborasi, program pelatihan, atau kontribusi di bidang industri maupun sosial.
+				</p>
+			</div>
+		</section>
+
+		<footer>
+			<p>© <span id="year"></span> Nama Lengkap Anda. Dibuat dengan HTML, CSS, & JavaScript.</p>
+		</footer>
+	</div>
+
+	<!-- JavaScript untuk Interaksi -->
+	<script>
+		// Otomatis menampilkan tahun saat ini di footer
+		document.getElementById("year").textContent = new Date().getFullYear();
+
+		// Fungsi tombol Mode Gelap / Terang
+		function toggleTheme() {
+			const body = document.body;
+			const btn = document.getElementById("themeBtn");
+			body.classList.toggle("dark-mode");
+
+			if (body.classList.contains("dark-mode")) {
+				btn.textContent = "☀️ Mode Terang";
+			} else {
+				btn.textContent = "🌙 Mode Gelap";
+			}
+		}
+
+		// Fungsi tombol Salin Email
+		function copyEmail() {
+			const email = document.getElementById("emailText").textContent;
+			navigator.clipboard.writeText(email).then(() => {
+				alert("Email berhasil disalin: " + email);
+			}).catch(() => {
+				alert("Gagal menyalin email. Silakan salin manual: " + email);
+			});
+		}
+	</script>
+
+</body>
+</html>
